@@ -8,7 +8,7 @@
 window.JourneyScene = function (back, front, items) {
   var b = back.getContext('2d'), f = front.getContext('2d');
   var last = items.length - 1, W, H, dial, ground, walker, wide, STEP = 250;
-  var CREAM = '#f5f1e6', LAMP = '#ffc777';
+  var CREAM = '#f5f1e6', LAMP = '#ffc777', PATHS = { academic: '#c6b6ff', professional: '#7fe3bf', both: '#ffc777' };
 
   // ---- colours: dusk in Sri Lanka, night in between, blue hour in Finland ----
   var LOOKS = {
@@ -140,7 +140,7 @@ window.JourneyScene = function (back, front, items) {
     items.forEach(function (it, i) {
       a = (i - pos) * TURN; var first = !i || items[i - 1].year !== it.year;
       var s = Math.sin(a), c = -Math.cos(a), len = first ? 0.055 : 0.025;
-      b.globalAlpha = first ? 1 : 0.55; b.beginPath(); b.moveTo(dial.x + s * R, dial.y + c * R); b.lineTo(dial.x + s * R * (1 + len), dial.y + c * R * (1 + len)); b.stroke();
+      b.globalAlpha = first ? 1 : 0.8; b.strokeStyle = PATHS[it.path]; b.lineWidth = 2; b.beginPath(); b.moveTo(dial.x + s * R, dial.y + c * R); b.lineTo(dial.x + s * R * (1 + len), dial.y + c * R * (1 + len)); b.stroke();
     });
     // years, written around the ring
     b.font = '600 ' + Math.max(12, R * 0.062) + 'px Familjen, sans-serif'; b.textAlign = 'center'; b.textBaseline = 'middle';
@@ -205,6 +205,12 @@ window.JourneyScene = function (back, front, items) {
     var x, off = pos * STEP;
     f.fillStyle = C.near; f.beginPath(); f.moveTo(0, H); for (x = 0; x <= W + 10; x += 10) f.lineTo(x, pathY(x - walker.x + off)); f.lineTo(W, H); f.fill();
     f.strokeStyle = C.path; f.lineWidth = 3; f.beginPath(); for (x = 0; x <= W + 10; x += 10) f.lineTo(x, pathY(x - walker.x + off)); f.stroke();
+    // each stretch of the path is academic, professional, or both
+    f.lineWidth = 5; f.lineCap = 'round';
+    items.forEach(function (it, i) {
+      var from = walker.x + (i - 0.42) * STEP - off, to = from + 0.84 * STEP; if (to < 0 || from > W) return;
+      f.strokeStyle = PATHS[it.path]; f.beginPath(); for (x = from; x <= to; x += 10) f.lineTo(x, pathY(x - walker.x + off)); f.stroke();
+    });
     // a stone with the year, wherever a new year starts
     f.font = '600 13px Familjen, sans-serif'; f.textAlign = 'center'; f.textBaseline = 'middle';
     years.forEach(function (y) {

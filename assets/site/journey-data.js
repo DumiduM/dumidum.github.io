@@ -1,9 +1,11 @@
 /*
   Your milestones, oldest first. To add one, copy a line and edit it.
     year   the column it goes in
-    line   which story it belongs to: competitions, community, talks, study or work
+    line   which story it belongs to. Academic: competitions, community, talks or study.
+           Professional: work or skills. Use both for something that belongs to both paths.
     size   1 small star, 2 medium, 3 bright
     photo  file name in assets/site/photos (leave out if there is none)
+    credit who took the photo, shown in small text (optional)
     look   what the walker wears from here on: student, engineer, gown, winter or master
     chapter  the line above the year, from here on
     scene  drawn picture to use when there is no photo: lk (Sri Lanka) or fi (Finland)
@@ -35,22 +37,24 @@ window.JOURNEY = [
   { year: 2019, line: 'talks', size: 1, photo: 'visualstudio', shape: 1.50, title: 'Visual Studio 2019 launch', text: 'A launch event at the University of Kelaniya, hosted by our MS Club.' },
   { year: 2019, line: 'talks', size: 1, photo: 'imaginecup', shape: 1.43, title: 'Imagine Cup awareness session', text: 'Introduced students to Microsoft’s global competition.' },
   { year: 2019, line: 'talks', size: 2, photo: 'aibootcamp', shape: 1.33, title: 'Speaking at Global AI Bootcamp', text: 'A session on using Azure Custom Vision with Logic Apps.' },
-  { year: 2019, line: 'study', size: 2, scene: 'lk', title: 'Best research presentation', text: 'My first publication, on identifying dengue mosquito larvae, won best oral presentation in biomedical informatics at IRSPAS 2019.' },
+  { year: 2019, line: 'study', size: 2, photo: 'research-award', shape: 1.34, title: 'Best research presentation', text: 'My first publication, on identifying dengue mosquito larvae, won best oral presentation in biomedical informatics at IRSPAS 2019.' },
   { year: 2019, line: 'work', size: 3, photo: 'se', shape: 0.79, look: 'engineer', chapter: 'Software engineer in Colombo', title: 'Software engineer', text: 'Back to Creative Software, this time full time.' },
-  { year: 2020, line: 'work', size: 2, photo: 'badge-developer', shape: 1.25, title: 'Azure Developer Associate', text: 'Certified by Microsoft.' },
-  { year: 2020, line: 'study', size: 3, scene: 'lk', title: 'An IEEE-indexed paper', text: 'The full larvae paper, published at the Smart Computing and Systems Engineering conference.' },
-  { year: 2021, line: 'work', size: 2, photo: 'badge-devops', shape: 1.25, title: 'Azure DevOps Engineer Expert', text: 'Certified by Microsoft.' },
+  { year: 2020, line: 'skills', size: 2, photo: 'badge-developer', shape: 1.25, title: 'Azure Developer Associate', text: 'Certified by Microsoft.' },
+  { year: 2020, line: 'study', size: 3, photo: 'research-paper', shape: 0.75, title: 'An IEEE-indexed paper', text: 'The full larvae paper, published at the Smart Computing and Systems Engineering conference.' },
+  { year: 2021, line: 'skills', size: 2, photo: 'badge-devops', shape: 1.25, title: 'Azure DevOps Engineer Expert', text: 'Certified by Microsoft.' },
   { year: 2021, line: 'community', size: 2, photo: 'badge-ambassador', shape: 1.25, title: 'Microsoft Learn Student Ambassador', text: 'Recognised as a Beta member of the Student Ambassadors team.' },
-  { year: 2021, line: 'talks', size: 1, photo: 'cloudcomputing', shape: 0.80, title: 'Introduction to cloud computing', text: 'An online session on cloud computing and Azure for undergraduates.' },
+  { year: 2021, line: 'skills', size: 1, photo: 'cloudcomputing', shape: 0.80, title: 'Introduction to cloud computing', text: 'An online session on cloud computing and Azure for undergraduates.' },
   { year: 2021, line: 'study', size: 3, photo: 'grad', shape: 0.67, look: 'gown', chapter: 'Graduate', title: 'Graduated from Kelaniya', text: 'BSc Honours in Management and Information Technology, second class upper division.' },
-  { year: 2022, line: 'work', size: 2, scene: 'lk', look: 'engineer', chapter: 'Senior engineer in Colombo', title: 'Senior software engineer', text: 'Promoted at Creative Software, adding Azure consulting to the development work.' },
-  { year: 2022, line: 'study', size: 2, scene: 'fi', look: 'winter', chapter: 'Student again, in Finland', title: 'Master’s studies in Turku', text: 'Started an MSc (Tech) in ICT at the University of Turku, specialising in software engineering.' },
-  { year: 2023, line: 'work', size: 2, scene: 'fi', look: 'winter', chapter: 'Software developer in Finland', title: 'Software developer at BCB Medical', text: 'Working on medical registers in Turku, Finland.' },
-  { year: 2023, line: 'work', size: 3, scene: 'fi', title: 'Software developer at Fatman Oy', text: 'Joined in October 2023, and still there today. Based in Espoo, Finland.' },
-  { year: 2026, line: 'work', size: 3, photo: 'thesis-fatman', shape: 0.73, title: 'Thesis published with fter.io', text: 'My master’s thesis on a RAG chatbot for industrial machinery, published in collaboration with fter.io and the University of Turku. Celebrated at the Fatman office.' },
+  { year: 2022, line: 'work', size: 2, photo: 'logo-creative-software', shape: 1.25, look: 'engineer', chapter: 'Senior engineer in Colombo', title: 'Senior software engineer', text: 'Promoted at Creative Software, adding Azure consulting to the development work.' },
+  { year: 2022, line: 'study', size: 2, photo: 'turku-campus', shape: 1.5, credit: 'Suvi Harvisalo, University of Turku', look: 'winter', chapter: 'Student again, in Finland', title: 'Master’s studies in Turku', text: 'Started an MSc (Tech) in ICT at the University of Turku, specialising in software engineering.' },
+  { year: 2023, line: 'work', size: 2, photo: 'logo-bcb-medical', shape: 1.25, look: 'winter', chapter: 'Software developer in Finland', title: 'Software developer at BCB Medical', text: 'Working on medical registers in Turku, Finland.' },
+  { year: 2023, line: 'work', size: 3, photo: 'logo-fatman', shape: 1.25, title: 'Software developer at Fatman Oy', text: 'Joined in October 2023, and still there today. Based in Espoo, Finland.' },
+  { year: 2026, line: 'both', size: 3, photo: 'thesis-fatman', shape: 0.73, title: 'Thesis published with fter.io', text: 'My master’s thesis on a RAG chatbot for industrial machinery, published in collaboration with fter.io and the University of Turku. Celebrated at the Fatman office.' },
   { year: 2026, line: 'study', size: 2, photo: 'turku-day', shape: 0.75, look: 'master', chapter: 'Master of Science, and software developer', title: 'Graduation day in Turku', text: 'A rose, a green folder and a square full of white student caps at the University of Turku.' },
   { year: 2026, line: 'study', size: 3, photo: 'turku-msc', shape: 0.75, title: 'Master of Science (Technology)', text: 'Graduated in ICT, specialised in software engineering. My thesis was about a knowledge-grounded RAG chatbot for troubleshooting industrial machinery.' }
 ];
+// name, label, path. The order here is the order of the rows on the chart
 window.JOURNEY_LINES = [
-  ['competitions', 'Competitions'], ['community', 'Community'], ['talks', 'Talks and demos'], ['study', 'Study and research'], ['work', 'Work']
+  ['competitions', 'Competitions', 'academic'], ['community', 'Community', 'academic'], ['talks', 'Talks and demos', 'academic'], ['study', 'Study and research', 'academic'],
+  ['work', 'Jobs', 'professional'], ['skills', 'Certificates and talks', 'professional']
 ];

@@ -18,7 +18,8 @@
 <link rel="canonical" href="https://dumidum.github.io/">
 <link rel="icon" href="assets/site/favicon.ico">
 <link rel="preload" href="assets/site/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site/style.css">
+<!-- After changing any .js or .css file, raise every v=2 on this page (v=3, v=4 ...) so browsers fetch the new files -->
+<link rel="stylesheet" href="assets/site/style.css?v=2">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GXKCRCG6MT"></script>
 <script>
@@ -122,7 +123,12 @@
   <section class="block" id="journey">
     <h2>Journey</h2>
     <div class="journey">
-      <p class="intro">Walk through time with me, from a student in Sri Lanka to a software developer in Finland. Pick a star, or drag the picture.</p>
+      <p class="intro">Walk through time with me, from a student in Sri Lanka to a software developer in Finland. Two paths run side by side, and in 2026 they meet.</p>
+      <div class="paths" role="group" aria-label="Which path to follow">
+        <button type="button" data-path="all" aria-pressed="true">Both paths</button>
+        <button type="button" data-path="academic" aria-pressed="false">Academic</button>
+        <button type="button" data-path="professional" aria-pressed="false">Professional</button>
+      </div>
       <div class="chart-scroll" id="chart-top" tabindex="-1"><div class="chart"><div class="plot" id="chart"></div></div></div>
       <div class="stage" id="stage" tabindex="0" role="region" aria-label="Photos and stories, oldest first. Use the left and right arrow keys to travel.">
         <canvas id="scene-back" aria-hidden="true"></canvas>
@@ -134,6 +140,7 @@
           <div class="words" aria-live="polite">
             <h3 id="ev-title"></h3>
             <p id="ev-text"></p>
+            <p class="credit" id="ev-credit"></p>
           </div>
           <div class="step">
             <button type="button" id="prev">Back in time</button>
@@ -185,10 +192,10 @@
 
 <button type="button" class="clear" id="clear" hidden>Clear my constellation</button>
 
-<script src="assets/site/sky-data.js"></script>
-<script src="assets/site/journey-data.js"></script>
-<script src="assets/site/sky.js"></script>
-<script src="assets/site/journey-scene.js"></script>
-<script src="assets/site/journey.js"></script>
+<script src="assets/site/sky-data.js?v=2"></script>
+<script src="assets/site/journey-data.js?v=2"></script>
+<script src="assets/site/sky.js?v=2"></script>
+<script src="assets/site/journey-scene.js?v=2"></script>
+<script src="assets/site/journey.js?v=2"></script>
 </body>
 </html>

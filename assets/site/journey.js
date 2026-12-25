@@ -17,14 +17,19 @@
     x += spans[y].width;
   });
 
-  // 2. Place every star, in percent of the chart
-  var rowH = 92 / lines.length, seen = {};
+  // 2. Place every star, in percent of the chart. The academic rows are above the middle line,
+  //    the professional rows below it, and what belongs to both sits on the line itself
+  var MIDDLE = 53, rowH = 11.6, rows = {}, seen = {}, n = { academic: 0, professional: 0 };
+  lines.forEach(function (l) {
+    rows[l[0]] = l[2] === 'academic' ? 6 + rowH * n.academic++ : MIDDLE + 14 + rowH * 1.1 * n.professional++;
+  });
   items.forEach(function (it) {
-    var s = spans[it.year], row = lines.findIndex(function (l) { return l[0] === it.line; });
+    var s = spans[it.year], own = lines.filter(function (l) { return l[0] === it.line; })[0];
     var k = seen[it.line] = (seen[it.line] || 0) + 1;
+    it.path = own ? own[2] : 'both';
     s.used++;
     it.x = s.from + s.width * (s.used - 0.1) / (s.n + 0.8);
-    it.y = rowH * (row + 0.5) + ZIG[(k + row * 2) % ZIG.length] * rowH * 0.3;
+    it.y = own ? rows[it.line] + ZIG[(k + lines.indexOf(own) * 2) % ZIG.length] * rowH * 0.32 : MIDDLE;
   });
 
   // 3. Lines
@@ -46,28 +51,45 @@
     t.style.left = 'calc(' + spans[y].from + '% + 8px)';
     chart.appendChild(t);
   });
+  line(svg, 0, MIDDLE, 100, MIDDLE, 'middle');
   var groups = {}, labels = {};
-  lines.forEach(function (l, row) {
+  lines.forEach(function (l) {
     var g = groups[l[0]] = document.createElementNS(NS, 'g');
+    g.setAttribute('class', l[2]);
     var mine = items.filter(function (it) { return it.line === l[0]; });
     for (var i = 1; i < mine.length; i++) line(g, mine[i - 1].x, mine[i - 1].y, mine[i].x, mine[i].y);
     svg.appendChild(g);
     var t = labels[l[0]] = document.createElement('span');
-    t.className = 'fl'; t.textContent = l[1];
-    t.style.top = rowH * (row + 0.5) + '%';
+    t.className = 'fl ' + l[2]; t.textContent = l[1];
+    t.style.top = rows[l[0]] + '%';
     chart.appendChild(t);
+  });
+  // The professional path branches off the middle line, and both paths bend to the star they share
+  function curve(a, b, path) {
+    var c = document.createElementNS(NS, 'path'), m = (a.x + b.x) / 2;
+    c.setAttribute('d', 'M' + a.x + ' ' + a.y + 'C' + m + ' ' + a.y + ' ' + m + ' ' + b.y + ' ' + b.x + ' ' + b.y);
+    c.setAttribute('class', 'bend ' + path);
+    svg.appendChild(c);
+  }
+  var job = items.filter(function (it) { return it.line === 'work'; })[0];
+  curve({ x: job.x - 9, y: MIDDLE }, job, 'professional');
+  items.forEach(function (it, i) {
+    if (it.path !== 'both') return;
+    function before(l) { return items.slice(0, i).filter(function (q) { return q.line === l; }).pop(); }
+    if (before('study')) curve(before('study'), it, 'academic');
+    if (before('work')) curve(before('work'), it, 'professional');
   });
 
   // 4. Stars are real buttons, so keyboard and screen readers work
   var current = -1;
   var buttons = items.map(function (it, i) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'star';
+    b.type = 'button'; b.className = 'star ' + it.path;
     b.style.left = it.x + '%'; b.style.top = it.y + '%';
     b.style.setProperty('--s', 3 + it.size * 2.6 + 'px');
     b.setAttribute('aria-label', it.year + ': ' + it.title);
     b.title = it.title;
-    b.addEventListener('click', function () { goTo(i); });
+    b.addEventListener('click', function () { pick(i); });
     chart.appendChild(b);
     return b;
   });
@@ -93,7 +115,7 @@
       inner.style.setProperty('--at', (i * 37) % 100 + '%');
     }
     d.appendChild(inner);
-    d.addEventListener('click', function () { if (!moved && i !== current) goTo(i); });
+    d.addEventListener('click', function () { if (!moved && i !== current) pick(i); });
     shots.appendChild(d);
     return d;
   });
@@ -139,12 +161,13 @@
     $('ev-year').textContent = items[i].year;
     var chapter = ''; for (var k = 0; k <= i; k++) chapter = items[k].chapter || chapter;
     $('ev-chapter').textContent = chapter;
-    $('prev').disabled = i === 0; $('next').disabled = i === last;
+    $('ev-chapter').className = 'chapter ' + items[i].path;
+    limits(i);
     if (!trip || i === trip.to) tell(i);
     var box = $('chart-top');   // on small screens the chart scrolls sideways
     if (box.scrollWidth > box.clientWidth) box.scrollLeft = buttons[i].getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft - box.clientWidth / 2;
   }
-  function tell(i) { $('ev-title').textContent = items[i].title; $('ev-text').textContent = items[i].text; }
+  function tell(i) { $('ev-title').textContent = items[i].title; $('ev-text').textContent = items[i].text; $('ev-credit').textContent = items[i].credit ? 'Photo: ' + items[i].credit : ''; }
 
   function goTo(i) {
     i = Math.max(0, Math.min(last, i));
@@ -156,6 +179,30 @@
     trip = { from: pos, to: i, start: performance.now(), time: 1000 + Math.min(2200, Math.abs(i - pos) * 150) };
     wake();
   }
+  // Following one path: Back and Forward skip what is not on it
+  var path = 'all';
+  function onPath(i) { return path === 'all' || items[i].path === path || items[i].path === 'both'; }
+  function next(i, d) {
+    for (i += d; i >= 0 && i <= last; i += d) if (onPath(i)) return i;
+    return -1;
+  }
+  function limits(i) { $('prev').disabled = next(i, -1) < 0; $('next').disabled = next(i, 1) < 0; }
+  function walk(d) { var i = next(planned(), d); if (i >= 0) goTo(i); }
+  var choices = [].slice.call(document.querySelectorAll('.paths button'));
+  function follow(p) {
+    path = p;
+    choices.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.path === p); });
+    $('chart').dataset.path = p;
+    limits(planned());
+  }
+  choices.forEach(function (c) {
+    c.addEventListener('click', function () {
+      follow(c.dataset.path);
+      var i = planned();
+      if (!onPath(i)) goTo(next(i, 1) >= 0 ? next(i, 1) : next(i, -1));
+    });
+  });
+  function pick(i) { if (!onPath(i)) follow('all'); goTo(i); }
   function planned() { return trip ? trip.to : Math.round(pos); }
 
   function draw(time) { placeShots(); scene.draw(pos, time); }
@@ -200,11 +247,11 @@
   window.addEventListener('pointercancel', release);
 
   stage.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(planned() + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(planned() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); walk(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); walk(-1); }
   });
-  $('prev').addEventListener('click', function () { goTo(planned() - 1); });
-  $('next').addEventListener('click', function () { goTo(planned() + 1); });
+  $('prev').addEventListener('click', function () { walk(-1); });
+  $('next').addEventListener('click', function () { walk(1); });
 
   function resize() { measure(); draw(performance.now()); }
   window.addEventListener('resize', resize);

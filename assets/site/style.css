@@ -69,23 +69,39 @@ h3 { font-weight: 600; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.0
 /* ---------- journey ---------- */
 .intro { max-width: 36em; }
 h2 + .journey > .intro:first-child { margin-top: -1.2rem; }
-.chart { height: 14.5rem; margin: 1.6rem 5rem 0 0; padding-left: 10.5rem; }   /* the padding is a column for the names */
+.paths { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.1rem; }
+.paths button { background: none; border: 0; border-bottom: 2px solid transparent; padding: .3rem 0; cursor: pointer; color: var(--haze); }
+.paths button[data-path="academic"]::before, .paths button[data-path="professional"]::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .5em; border-radius: 50%; background: var(--c); }
+.paths button[aria-pressed="true"] { color: var(--star); border-color: var(--c, var(--star)); }
+.paths button:hover { color: var(--star); }
+[data-path="academic"], .academic { --c: #c6b6ff; }
+[data-path="professional"], .professional { --c: #7fe3bf; }
+.both { --c: var(--lamp); }
+.chart { height: 17rem; margin: 1.2rem 5rem 0 0; padding-left: 11.5rem; }   /* the padding is a column for the names */
 .plot { position: relative; height: 100%; }
 .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.chart line { stroke: var(--haze); stroke-width: 1; opacity: .38; vector-effect: non-scaling-stroke; transition: opacity .25s, stroke .25s; }
-.chart .on line { opacity: 1; stroke: var(--star); }
+.chart line, .chart path { fill: none; stroke: var(--c, var(--haze)); stroke-width: 1; opacity: .45; vector-effect: non-scaling-stroke; transition: opacity .25s, stroke .25s; }
+.chart .on line { opacity: 1; stroke-width: 2; }
+.chart .middle { stroke: var(--star); opacity: .3; }
+.chart .bend { stroke-width: 2; opacity: .8; }
 .chart .year { stroke-dasharray: 1 5; opacity: .3; }
 .chart .yl { position: absolute; bottom: 0; color: var(--haze); font-size: .95rem; font-variant-numeric: tabular-nums; }
-.chart .fl { position: absolute; right: calc(100% + 1.4rem); transform: translateY(-50%); font: italic 400 1.15rem/1 "Newsreader", Georgia, serif; color: var(--haze); transition: color .25s; pointer-events: none; white-space: nowrap; }
-.chart .fl.on { color: var(--star); }
+.chart .fl { position: absolute; right: calc(100% + 1.4rem); transform: translateY(-50%); font: italic 400 1.1rem/1 "Newsreader", Georgia, serif; color: var(--c, var(--haze)); opacity: .8; transition: opacity .25s; pointer-events: none; white-space: nowrap; }
+.chart .fl.on { opacity: 1; }
+/* following one path: the other one steps back */
+.plot[data-path="academic"] .professional, .plot[data-path="professional"] .academic { opacity: .16; }
+.plot[data-path] g, .plot .star { transition: opacity .3s; }
 .star { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
-.star::before { content: ""; position: absolute; inset: 0; margin: auto; width: var(--s); height: var(--s); border-radius: 50%; background: var(--star); box-shadow: 0 0 10px 1px rgb(245 241 230 / .45); transition: transform .18s; }
+.star::before { content: ""; position: absolute; inset: 0; margin: auto; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c, var(--star)); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--c, var(--star)) 45%, transparent); transition: transform .18s; }
+.star.both::before { background: radial-gradient(circle, #fff 20%, var(--lamp) 60%); box-shadow: 0 0 0 4px rgb(255 199 119 / .18), 0 0 18px 4px rgb(255 199 119 / .45); }
 .star:hover::before { transform: scale(1.5); }
 .star[aria-pressed="true"]::before { background: var(--lamp); transform: scale(1.35); box-shadow: 0 0 0 5px rgb(255 199 119 / .22), 0 0 22px 4px rgb(255 199 119 / .5); }
 /* A walk through time. journey-scene.js draws the world, journey.js places the photos between its two layers. */
-.stage { position: relative; left: calc(var(--gutter) * -1); width: 100vw; height: clamp(34rem, calc(100vh - 16rem), 50rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; left: calc(var(--gutter) * -1); width: 100vw; height: clamp(34rem, calc(100vh - 18.5rem), 50rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .stage:active { cursor: grabbing; }
-.stage:focus-visible { outline-offset: -6px; }
+/* keyboard focus: a gold year instead of a box around the whole scene */
+.stage:focus-visible { outline: none; }
+.stage:focus-visible .year { color: var(--lamp); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #scene-front { -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
 .shots { position: absolute; inset: 0; pointer-events: none; }
@@ -96,9 +112,12 @@ h2 + .journey > .intro:first-child { margin-top: -1.2rem; }
   mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(transparent, #000 15%, #000 85%, transparent), radial-gradient(ellipse 74% 74%, #000 66%, transparent 96%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .stop { position: absolute; left: var(--gutter); top: 5%; width: min(24rem, 27%); cursor: auto; }
-.chapter { color: var(--lamp); font-size: 1.05rem; line-height: 1.3; margin-bottom: .5rem; }
+.chapter { color: var(--c, var(--lamp)); font-size: 1.05rem; line-height: 1.3; margin-bottom: .5rem; }
 .year { font-weight: 600; font-size: clamp(3.4rem, 5.6vw, 5.4rem); line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .stop h3 { margin: .9rem 0 .4rem; }
+.credit { color: var(--haze); font-size: .9rem; margin-top: .4rem; }
+.credit:empty { display: none; }
+#ev-text:has(+ .credit:not(:empty)) { min-height: 4.4em; }
 #ev-text { min-height: 6.2em; font-size: 1.05rem; }
 .stop .step { margin-top: .9rem; }
 .words { transition: opacity .25s; }

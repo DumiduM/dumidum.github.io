@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumindu De Silva, software developer in Helsinki, Finland</title>
+<meta name="description" content="Dumindu De Silva is a software developer working with .NET, Svelte and Azure. From Sri Lanka, based in Helsinki, Finland.">
+<meta name="keywords" content="Dumindu De Silva, Software Engineer, Bio, Dumindu, dumidu, dumidu de silva, dumidu madura, dumindu madura">
+<meta name="google-site-verification" content="1rzY1-4DyJZzg8VJsFmVqxo7k9n1I29Bmo3loyy5DUA">
+<meta name="theme-color" content="#161a3f">
+<!-- The page is already dark: ask browsers and dark-mode extensions not to recolour it -->
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dumidum.github.io/">
+<meta property="og:title" content="Dumindu De Silva, software developer">
+<meta property="og:description" content="Scroll from the night sky over Sri Lanka to the night sky over Finland.">
+<link rel="canonical" href="https://dumidum.github.io/">
+<link rel="icon" href="assets/site/favicon.ico">
+<link rel="preload" href="assets/site/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site/style.css">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXKCRCG6MT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-GXKCRCG6MT');
+</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- Background: the sky canvas, then the two landscapes. All decorative. -->
+<div class="scene" aria-hidden="true">
+  <canvas id="sky"></canvas>
+  <div class="land" data-land="lk" data-depth="1"><img src="assets/site/lk-far.svg" alt=""></div>
+  <div class="land" data-land="lk" data-depth="2"><img src="assets/site/lk-mid.svg" alt=""></div>
+  <div class="land" data-land="lk" data-depth="3"><img src="assets/site/lk-near.svg" alt=""></div>
+  <div class="land" data-land="fi" data-depth="1"><img src="assets/site/fi-far.svg" alt=""></div>
+  <div class="land" data-land="fi" data-depth="2"><img src="assets/site/fi-mid.svg" alt=""></div>
+  <div class="land" data-land="fi" data-depth="3"><img src="assets/site/fi-near.svg" alt=""></div>
+</div>
+
+<!-- Latitude scale: doubles as the scroll progress bar -->
+<div class="lat" aria-hidden="true">
+  <span class="lat-end lat-top">60° Helsinki</span>
+  <div class="lat-line"><b id="lat-mark"><i id="lat-text">7° N</i></b></div>
+  <span class="lat-end">7° Colombo</span>
+</div>
+
+<header class="top">
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#journey">Journey</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <h1>Dumindu <br>De Silva</h1>
+    <p class="lead">I’m a software developer. I started out in Sri Lanka, 7° north of the equator. Today I build with .NET, Svelte and Azure in Helsinki, Finland, at 60°.</p>
+    <p class="hint">
+      <span class="for-mouse">These are the real stars over Sri Lanka at this minute. Move the mouse to find constellations, click stars to draw your own, and scroll to travel north.</span>
+      <span class="for-touch">These are the real stars over Sri Lanka at this minute. Tap the sky to find constellations, and scroll to travel north.</span>
+    </p>
+  </section>
+
+  <section class="block about" id="about">
+    <h2>About</h2>
+    <p class="lead">I’m an experienced software engineer in Finland. I’ve built and deployed cloud-based solutions for fintech and for healthcare data analysis and visualisation, using Microsoft Azure, .NET and React.</p>
+    <p>I work closely with engineers and designers to deliver products that meet what clients need. That includes the less visible parts: optimising code, testing, debugging and documentation.</p>
+    <p>I hold a Master of Science (Technology) in ICT from the University of Turku, specialised in software engineering, with a thesis on bringing a RAG chatbot into industrial troubleshooting. I like using what I learn to solve real problems, in ways that improve lives and communities.</p>
+  </section>
+
+  <section class="block" id="work">
+    <h2>Work</h2>
+    <dl class="stack">
+      <div><dt>Backend</dt><dd>.NET, C#, EF Core, SQL</dd></div>
+      <div><dt>Frontend</dt><dd>Svelte, React, JavaScript</dd></div>
+      <div><dt>Cloud</dt><dd>Azure App Service, Functions, Kubernetes, DevOps pipelines</dd></div>
+      <div><dt>Focus now</dt><dd>AI development on Azure</dd></div>
+    </dl>
+
+    <ol class="jobs">
+      <!-- To add a job, copy one <li> block and edit it. Newest first. -->
+      <li>
+        <p class="when">2023 to now</p>
+        <div><h3>Software developer, Fatman Oy</h3>
+        <p class="where">Espoo, Finland</p></div>
+      </li>
+      <li>
+        <p class="when">2023</p>
+        <div><h3>Software developer, BCB Medical</h3>
+        <p class="where">Turku, Finland</p>
+        <p>Built and maintained disease-specific medical registers, on both the backend and the frontend.</p></div>
+      </li>
+      <li>
+        <p class="when">2022 to 2023</p>
+        <div><h3>Senior software engineer, Creative Software</h3>
+        <p class="where">Colombo, Sri Lanka</p>
+        <p>Web applications for Norwegian and local clients, and Azure consulting that helped independent software vendors move their products to the cloud.</p></div>
+      </li>
+      <li>
+        <p class="when">2019 to 2022</p>
+        <div><h3>Software engineer, Creative Software</h3>
+        <p class="where">Colombo, Sri Lanka</p>
+        <p>Web applications for local and overseas clients, including a monitoring application for Azure data warehouses.</p></div>
+      </li>
+      <li>
+        <p class="when">2018 to 2019</p>
+        <div><h3>Trainee software engineer, Creative Software</h3>
+        <p class="where">Colombo, Sri Lanka</p>
+        <p>A cross-platform mobile app for a Norwegian client, built with Xamarin.Forms.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" id="journey">
+    <h2>Journey</h2>
+    <div class="journey">
+      <p class="intro">Step into the wormhole. Every photo is a stop in time, from Sri Lanka in 2017 to Finland today.</p>
+      <div class="stage" id="stage" tabindex="0" role="region" aria-label="Photos and stories, oldest first. Use the left and right arrow keys to travel.">
+        <canvas id="hole" aria-hidden="true"></canvas>
+        <div class="shots" id="shots" aria-hidden="true"></div>
+        <article class="stop" id="stop">
+          <p class="year" id="ev-year"></p>
+          <div aria-live="polite">
+            <h3 id="ev-title"></h3>
+            <p id="ev-text"></p>
+          </div>
+          <div class="step">
+            <button type="button" id="prev">Back in time</button>
+            <button type="button" id="next">Forward</button>
+          </div>
+        </article>
+      </div>
+      <p class="intro">Or jump straight to a star.</p>
+      <div class="chart-scroll" tabindex="-1"><div class="chart" id="chart"></div></div>
+    </div>
+    <noscript><p>The journey needs JavaScript. You can find the same story on <a href="https://www.linkedin.com/in/dumindudesilva/">LinkedIn</a>.</p></noscript>
+  </section>
+
+  <section class="block" id="research">
+    <h2>Research and study</h2>
+    <div class="paper">
+      <h3><a href="https://www.utupub.fi/items/75e65b4e-e073-4167-896d-49f066f60b12" target="_blank" rel="noopener">Integrating a Knowledge-Grounded RAG Chatbot for Multi-Tenant Industrial Machinery Troubleshooting</a></h3>
+      <p>Master’s thesis, published in 2026 in collaboration with fter.io and the University of Turku. A chatbot that helps troubleshoot industrial machinery, grounding its answers in a knowledge base through retrieval-augmented generation (RAG).</p>
+    </div>
+    <div class="paper">
+      <h3><a href="https://ieeexplore.ieee.org/document/9313003" target="_blank" rel="noopener">Dengue mosquito larvae identification using digital images</a></h3>
+      <p>Image processing that recognises dengue mosquito larvae from photographs. Published with S. Jayalal at the Smart Computing and Systems Engineering conference in 2020. An earlier version won best oral presentation in biomedical informatics in 2019.</p>
+    </div>
+    <ul class="study">
+      <li><h3>University of Turku, Finland</h3><p>Master of Science (Technology), Diplomi-insinööri, in ICT, specialised in software engineering, 2022 to 2026</p></li>
+      <li><h3>University of Kelaniya, Sri Lanka</h3><p>BSc Honours in Management and Information Technology, 2016 to 2020</p></li>
+    </ul>
+    <ul class="badges">
+      <li><a href="https://www.youracclaim.com/badges/5f46c1e5-1e84-4a3f-9094-d09fe64855cb/public_url" target="_blank" rel="noopener"><img src="assets/site/badges/devops-expert.webp" alt="" width="96" loading="lazy"><span>Azure DevOps Engineer Expert, earned 2021</span></a></li>
+      <li><a href="https://www.youracclaim.com/badges/346f6390-0335-4bc3-a77b-1d4bdcdeaa48/public_url" target="_blank" rel="noopener"><img src="assets/site/badges/azure-developer.webp" alt="" width="96" loading="lazy"><span>Azure Developer Associate, earned 2020</span></a></li>
+      <li><a href="https://www.youracclaim.com/badges/f0fdc2b0-1376-4f67-a371-c07b0c487f77/linked_in_profile" target="_blank" rel="noopener"><img src="assets/site/badges/student-ambassador.webp" alt="" width="96" loading="lazy"><span>Microsoft Learn Student Ambassador, 2021</span></a></li>
+      <li><div><img src="assets/site/badges/student-partner.webp" alt="" width="96" loading="lazy"><span>Microsoft Student Partner, 2017 to 2020</span></div></li>
+    </ul>
+  </section>
+
+  <section class="end" id="contact">
+    <h2>Hello from 60° north</h2>
+    <p class="lead">While you scrolled, the North Star climbed from just above the horizon to high overhead. That’s the same sky I moved under.</p>
+    <p class="mail"><a href="mailto:dumidumadura@gmail.com?subject=Hello%20there">dumidumadura@gmail.com</a></p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/dumindudesilva/" target="_blank" rel="me noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/dumidum" target="_blank" rel="me noopener">GitHub</a></li>
+      <li><a href="https://medium.com/@dumindudesilva" target="_blank" rel="me noopener">Medium</a></li>
+      <li><a href="https://stackoverflow.com/users/8273382/dumindu-de-silva?tab=summary" target="_blank" rel="me noopener">Stack Overflow</a></li>
+      <li><a href="https://www.hackerrank.com/dumidumadura" target="_blank" rel="me noopener">HackerRank</a></li>
+      <li><a href="https://www.instagram.com/la.traina" target="_blank" rel="me noopener">Instagram</a></li>
+      <li><a href="https://facebook.com/dumidumadura" target="_blank" rel="me noopener">Facebook</a></li>
+    </ul>
+  </section>
+</main>
+
+<button type="button" class="clear" id="clear" hidden>Clear my constellation</button>
+
+<script src="assets/site/sky-data.js"></script>
+<script src="assets/site/journey-data.js"></script>
+<script src="assets/site/sky.js"></script>
+<script src="assets/site/journey.js"></script>
+</body>
+</html>

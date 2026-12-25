@@ -67,47 +67,48 @@ h3 { font-weight: 600; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.0
 .jobs p:last-child:not(.where) { max-width: 36em; margin-top: .5rem; }
 
 /* ---------- journey ---------- */
-.intro { position: relative; z-index: 1; max-width: 34em; }
-#journey h2 { position: relative; z-index: 1; }
+.intro { max-width: 36em; }
 h2 + .journey > .intro:first-child { margin-top: -1.2rem; }
-.chart { position: relative; height: 17rem; margin: 1rem 5rem 0 0; }
+.chart { height: 14.5rem; margin: 1.6rem 5rem 0 0; padding-left: 10.5rem; }   /* the padding is a column for the names */
+.plot { position: relative; height: 100%; }
 .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .chart line { stroke: var(--haze); stroke-width: 1; opacity: .38; vector-effect: non-scaling-stroke; transition: opacity .25s, stroke .25s; }
 .chart .on line { opacity: 1; stroke: var(--star); }
 .chart .year { stroke-dasharray: 1 5; opacity: .3; }
 .chart .yl { position: absolute; bottom: 0; color: var(--haze); font-size: .95rem; font-variant-numeric: tabular-nums; }
-.chart .fl { position: absolute; font: italic 400 1.15rem/1 "Newsreader", Georgia, serif; color: var(--haze); transition: color .25s; pointer-events: none; white-space: nowrap; }
+.chart .fl { position: absolute; right: calc(100% + 1.4rem); transform: translateY(-50%); font: italic 400 1.15rem/1 "Newsreader", Georgia, serif; color: var(--haze); transition: color .25s; pointer-events: none; white-space: nowrap; }
 .chart .fl.on { color: var(--star); }
 .star { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
 .star::before { content: ""; position: absolute; inset: 0; margin: auto; width: var(--s); height: var(--s); border-radius: 50%; background: var(--star); box-shadow: 0 0 10px 1px rgb(245 241 230 / .45); transition: transform .18s; }
 .star:hover::before { transform: scale(1.5); }
 .star[aria-pressed="true"]::before { background: var(--lamp); transform: scale(1.35); box-shadow: 0 0 0 5px rgb(255 199 119 / .22), 0 0 22px 4px rgb(255 199 119 / .5); }
-/* The wormhole. Photos are placed by journey.js: far ones sit in its mouth, the current one is up close. */
-.stage { --u: min(62vh, 35vw); position: relative; left: calc(var(--gutter) * -1); width: 100vw; height: clamp(34rem, 84vh, 54rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* A walk through time. journey-scene.js draws the world, journey.js places the photos between its two layers. */
+.stage { position: relative; left: calc(var(--gutter) * -1); width: 100vw; height: clamp(34rem, calc(100vh - 16rem), 50rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .stage:active { cursor: grabbing; }
 .stage:focus-visible { outline-offset: -6px; }
-#hole { position: absolute; left: 0; top: -13rem; width: 100%; height: calc(100% + 21rem); pointer-events: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 78%, transparent); }
-.shots { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#scene-front { -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+.shots { position: absolute; inset: 0; pointer-events: none; }
 .shot { position: absolute; left: 0; top: 0; will-change: transform, opacity; pointer-events: auto; }
 /* no hard corners: each side of the photo melts into the dark */
 .shot > * { display: block; width: 100%; height: 100%;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(transparent, #000 15%, #000 85%, transparent), radial-gradient(ellipse 74% 74%, #000 66%, transparent 96%);
   mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(transparent, #000 15%, #000 85%, transparent), radial-gradient(ellipse 74% 74%, #000 66%, transparent 96%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-.stop { position: absolute; left: 64%; top: 57%; width: min(25rem, 27%); cursor: auto; transition: opacity .2s; }
-.year { font-weight: 600; font-size: clamp(3.4rem, 6.4vw, 6rem); line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.stop { position: absolute; left: var(--gutter); top: 5%; width: min(24rem, 27%); cursor: auto; }
+.chapter { color: var(--lamp); font-size: 1.05rem; line-height: 1.3; margin-bottom: .5rem; }
+.year { font-weight: 600; font-size: clamp(3.4rem, 5.6vw, 5.4rem); line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .stop h3 { margin: .9rem 0 .4rem; }
-#ev-text { min-height: 6.4em; font-size: 1.05rem; }
+#ev-text { min-height: 6.2em; font-size: 1.05rem; }
 .stop .step { margin-top: .9rem; }
-.stage.fast .stop > div:not(.step) { opacity: .15; }
-.stop > div { transition: opacity .25s; }
+.words { transition: opacity .25s; }
+.stage.fast .words { opacity: .15; }
 .art { background-repeat: no-repeat; background-position: var(--at) 100%, var(--at) 100%, var(--at) 100%, 0 0; background-size: auto 62%, auto 62%, auto 62%, cover; }
 .scene-lk { background-image: url(lk-near.svg), url(lk-mid.svg), url(lk-far.svg), linear-gradient(#1d1d4c, #4b3a74 45%, #b9657c 72%, #f0a678 92%, #15112c 99%); }
 .scene-fi { background-image: url(fi-near.svg), url(fi-mid.svg), url(fi-far.svg), linear-gradient(#0a1836, #0f3a58 45%, #2f8c86 78%, #7fd0b4 92%, #061722 99%); }
 .step { display: flex; gap: 1rem; }
 button { font: inherit; color: inherit; }
-.step button, .clear { background: none; border: 1px solid var(--rule); padding: .45rem 1.1rem; cursor: pointer; }
+.step button, .clear { white-space: nowrap; background: none; border: 1px solid var(--rule); padding: .45rem 1.1rem; cursor: pointer; }
 .step button:disabled { opacity: .35; cursor: default; }
 .step button:not(:disabled):hover, .clear:hover { border-color: var(--lamp); color: var(--lamp); }
 
@@ -146,8 +147,8 @@ button { font: inherit; color: inherit; }
   .stack, .study { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .jobs { margin-top: 3.5rem; }
   .jobs li { grid-template-columns: minmax(0, 1fr); }
-  .stage { --u: min(68vw, 44vh); height: 46rem; }
-  .stop { left: var(--gutter); right: var(--gutter); width: auto; top: 27.5rem; }
+  .stage { height: 48rem; }
+  .stop { left: var(--gutter); right: var(--gutter); width: auto; top: 28.5rem; }
   .stop .step { margin-top: .4rem; }
   #ev-text { min-height: 7.9em; }
   .clear { right: auto; left: var(--gutter); }

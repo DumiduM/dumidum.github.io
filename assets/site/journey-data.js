@@ -4,11 +4,13 @@
     line   which story it belongs to: competitions, community, talks, study or work
     size   1 small star, 2 medium, 3 bright
     photo  file name in assets/site/photos (leave out if there is none)
+    look   what the walker wears from here on: student, engineer, gown, winter or master
+    chapter  the line above the year, from here on
     scene  drawn picture to use when there is no photo: lk (Sri Lanka) or fi (Finland)
     shape  photo width divided by height. Optional, but it stops the page jumping while loading
 */
 window.JOURNEY = [
-  { year: 2017, line: 'competitions', size: 3, photo: 'hackadev', shape: 1.56, title: 'First hackathon, first place', text: 'HackaDev, an inter-university hackathon by the University of Ruhuna with UNDP and ICTA. Our team won for the Colombo sector.' },
+  { year: 2017, line: 'competitions', size: 3, photo: 'hackadev', shape: 1.56, look: 'student', chapter: 'Student in Sri Lanka', title: 'First hackathon, first place', text: 'HackaDev, an inter-university hackathon by the University of Ruhuna with UNDP and ICTA. Our team won for the Colombo sector.' },
   { year: 2017, line: 'competitions', size: 2, photo: 'uni', shape: 1.50, title: 'Second runners-up at Inventio', text: 'An innovation competition for undergraduates from all state universities. We placed in the technology sector.' },
   { year: 2017, line: 'community', size: 1, photo: 'imssa', shape: 1.58, title: 'Vice president of IMSSA', text: 'Appointed at the general meeting of the Industrial Management Science Students’ Association at the University of Kelaniya.' },
   { year: 2017, line: 'competitions', size: 1, photo: 'incubation', shape: 1.50, title: 'Incubation programme', text: 'The HackaDev winners were coached on starting a company. A first real look at entrepreneurship.' },
@@ -34,19 +36,19 @@ window.JOURNEY = [
   { year: 2019, line: 'talks', size: 1, photo: 'imaginecup', shape: 1.43, title: 'Imagine Cup awareness session', text: 'Introduced students to Microsoft’s global competition.' },
   { year: 2019, line: 'talks', size: 2, photo: 'aibootcamp', shape: 1.33, title: 'Speaking at Global AI Bootcamp', text: 'A session on using Azure Custom Vision with Logic Apps.' },
   { year: 2019, line: 'study', size: 2, scene: 'lk', title: 'Best research presentation', text: 'My first publication, on identifying dengue mosquito larvae, won best oral presentation in biomedical informatics at IRSPAS 2019.' },
-  { year: 2019, line: 'work', size: 3, photo: 'se', shape: 0.79, title: 'Software engineer', text: 'Back to Creative Software, this time full time.' },
+  { year: 2019, line: 'work', size: 3, photo: 'se', shape: 0.79, look: 'engineer', chapter: 'Software engineer in Colombo', title: 'Software engineer', text: 'Back to Creative Software, this time full time.' },
   { year: 2020, line: 'work', size: 2, photo: 'badge-developer', shape: 1.25, title: 'Azure Developer Associate', text: 'Certified by Microsoft.' },
   { year: 2020, line: 'study', size: 3, scene: 'lk', title: 'An IEEE-indexed paper', text: 'The full larvae paper, published at the Smart Computing and Systems Engineering conference.' },
   { year: 2021, line: 'work', size: 2, photo: 'badge-devops', shape: 1.25, title: 'Azure DevOps Engineer Expert', text: 'Certified by Microsoft.' },
   { year: 2021, line: 'community', size: 2, photo: 'badge-ambassador', shape: 1.25, title: 'Microsoft Learn Student Ambassador', text: 'Recognised as a Beta member of the Student Ambassadors team.' },
   { year: 2021, line: 'talks', size: 1, photo: 'cloudcomputing', shape: 0.80, title: 'Introduction to cloud computing', text: 'An online session on cloud computing and Azure for undergraduates.' },
-  { year: 2021, line: 'study', size: 3, photo: 'grad', shape: 0.67, title: 'Graduated from Kelaniya', text: 'BSc Honours in Management and Information Technology, second class upper division.' },
-  { year: 2022, line: 'work', size: 2, scene: 'lk', title: 'Senior software engineer', text: 'Promoted at Creative Software, adding Azure consulting to the development work.' },
-  { year: 2022, line: 'study', size: 2, scene: 'fi', title: 'Master’s studies in Turku', text: 'Started an MSc (Tech) in ICT at the University of Turku, specialising in software engineering.' },
-  { year: 2023, line: 'work', size: 2, scene: 'fi', title: 'Software developer at BCB Medical', text: 'Working on medical registers in Turku, Finland.' },
+  { year: 2021, line: 'study', size: 3, photo: 'grad', shape: 0.67, look: 'gown', chapter: 'Graduate', title: 'Graduated from Kelaniya', text: 'BSc Honours in Management and Information Technology, second class upper division.' },
+  { year: 2022, line: 'work', size: 2, scene: 'lk', look: 'engineer', chapter: 'Senior engineer in Colombo', title: 'Senior software engineer', text: 'Promoted at Creative Software, adding Azure consulting to the development work.' },
+  { year: 2022, line: 'study', size: 2, scene: 'fi', look: 'winter', chapter: 'Student again, in Finland', title: 'Master’s studies in Turku', text: 'Started an MSc (Tech) in ICT at the University of Turku, specialising in software engineering.' },
+  { year: 2023, line: 'work', size: 2, scene: 'fi', look: 'winter', chapter: 'Software developer in Finland', title: 'Software developer at BCB Medical', text: 'Working on medical registers in Turku, Finland.' },
   { year: 2023, line: 'work', size: 3, scene: 'fi', title: 'Software developer at Fatman Oy', text: 'Joined in October 2023, and still there today. Based in Espoo, Finland.' },
   { year: 2026, line: 'work', size: 3, photo: 'thesis-fatman', shape: 0.73, title: 'Thesis published with fter.io', text: 'My master’s thesis on a RAG chatbot for industrial machinery, published in collaboration with fter.io and the University of Turku. Celebrated at the Fatman office.' },
-  { year: 2026, line: 'study', size: 2, photo: 'turku-day', shape: 0.75, title: 'Graduation day in Turku', text: 'A rose, a green folder and a square full of white student caps at the University of Turku.' },
+  { year: 2026, line: 'study', size: 2, photo: 'turku-day', shape: 0.75, look: 'master', chapter: 'Master of Science, and software developer', title: 'Graduation day in Turku', text: 'A rose, a green folder and a square full of white student caps at the University of Turku.' },
   { year: 2026, line: 'study', size: 3, photo: 'turku-msc', shape: 0.75, title: 'Master of Science (Technology)', text: 'Graduated in ICT, specialised in software engineering. My thesis was about a knowledge-grounded RAG chatbot for troubleshooting industrial machinery.' }
 ];
 window.JOURNEY_LINES = [

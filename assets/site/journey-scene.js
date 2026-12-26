@@ -314,7 +314,7 @@ window.JourneyScene = function (back, front, items) {
     draw: function (pos, time) {
       var move = pos - before; before = pos;
       if (Math.abs(move) > 0.0004) dir = move > 0 ? 1 : -1;
-      moving += (Math.min(1, Math.abs(move) * 90) - moving) * 0.16;
+      moving += (Math.min(1, Math.abs(move) * 420) - moving) * 0.16;
       step += Math.min(0.26, Math.abs(move) * 15);           // legs never spin, however far the jump
       if (moving < 0.02) dir = 1;                            // at rest, face the future
       var now = 'student'; for (var k = 0; k <= Math.round(Math.max(0, pos)) && k <= last; k++) now = items[k].look || now;

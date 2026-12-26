@@ -18,8 +18,8 @@
 <link rel="canonical" href="https://dumidum.github.io/">
 <link rel="icon" href="assets/site/favicon.ico">
 <link rel="preload" href="assets/site/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<!-- After changing any .js or .css file, raise every v=2 on this page (v=3, v=4 ...) so browsers fetch the new files -->
-<link rel="stylesheet" href="assets/site/style.css?v=2">
+<!-- After changing any .js or .css file, raise every v=3 on this page (v=4, v=5 ...) so browsers fetch the new files -->
+<link rel="stylesheet" href="assets/site/style.css?v=3">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GXKCRCG6MT"></script>
 <script>
@@ -123,7 +123,7 @@
   <section class="block" id="journey">
     <h2>Journey</h2>
     <div class="journey">
-      <p class="intro">Walk through time with me, from a student in Sri Lanka to a software developer in Finland. Two paths run side by side, and in 2026 they meet.</p>
+      <p class="intro">Walk through time with me, from a student in Sri Lanka to a software developer in Finland. Two paths run side by side, and in 2026 they meet. <span class="for-mouse">Drag the picture, use the arrow keys, or pick a star.</span><span class="for-touch">Swipe the picture, or tap a star.</span></p>
       <div class="paths" role="group" aria-label="Which path to follow">
         <button type="button" data-path="all" aria-pressed="true">Both paths</button>
         <button type="button" data-path="academic" aria-pressed="false">Academic</button>
@@ -145,6 +145,7 @@
           <div class="step">
             <button type="button" id="prev">Back in time</button>
             <button type="button" id="next">Forward</button>
+            <button type="button" id="play" class="play" aria-label="Pause the walk"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="i-play" d="M4 2l10 6-10 6z"/></svg></button>
           </div>
         </article>
       </div>
@@ -192,10 +193,10 @@
 
 <button type="button" class="clear" id="clear" hidden>Clear my constellation</button>
 
-<script src="assets/site/sky-data.js?v=2"></script>
-<script src="assets/site/journey-data.js?v=2"></script>
-<script src="assets/site/sky.js?v=2"></script>
-<script src="assets/site/journey-scene.js?v=2"></script>
-<script src="assets/site/journey.js?v=2"></script>
+<script src="assets/site/sky-data.js?v=3"></script>
+<script src="assets/site/journey-data.js?v=3"></script>
+<script src="assets/site/sky.js?v=3"></script>
+<script src="assets/site/journey-scene.js?v=3"></script>
+<script src="assets/site/journey.js?v=3"></script>
 </body>
 </html>

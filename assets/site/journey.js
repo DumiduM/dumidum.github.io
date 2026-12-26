@@ -128,7 +128,8 @@
     scene.size(W, H, { dial: dial, ground: ground, wide: wide, walker: { x: wide ? W * 0.36 : W * 0.2, size: wide ? Math.min(185, H * 0.27) : 92 } });
     items.forEach(function (it, i) {
       var shape = it.photo ? it.shape || 1.5 : 1.25;
-      it.w = Math.min(r * 2.12 * Math.pow(shape / 1.5, 0.6), W * 0.9); it.h = it.w / shape;
+      // as large as fits inside the ring of years, corner to corner
+      it.w = r * 2.16 * shape / Math.sqrt(1 + shape * shape); it.h = it.w / shape;
       shotEls[i].style.width = it.w + 'px'; shotEls[i].style.height = it.h + 'px';
     });
   }
@@ -176,6 +177,10 @@
     if (wide && low > 30) window.scrollBy({ top: Math.min(low, r.top - 10), behavior: calm.matches ? 'auto' : 'smooth' });
     if (!wide && r.top > window.innerHeight * 0.35) window.scrollBy({ top: r.top - 60, behavior: calm.matches ? 'auto' : 'smooth' });
     if (calm.matches) { pos = i; mark(i); tell(i); draw(0); return; }
+    setStroll(false);              // the visitor has taken over
+    travel(i);
+  }
+  function travel(i) {
     trip = { from: pos, to: i, start: performance.now(), time: 1000 + Math.min(2200, Math.abs(i - pos) * 150) };
     wake();
   }
@@ -205,6 +210,28 @@
   function pick(i) { if (!onPath(i)) follow('all'); goTo(i); }
   function planned() { return trip ? trip.to : Math.round(pos); }
 
+  // 7. The stroll. Until the visitor takes over, he walks slowly on his own and the photos drift along,
+  //    which shows that the scene can be moved. It lingers at each photo so there is time to read.
+  var STROLL = 5600;               // higher is slower: 5600 is about 10 seconds a photo
+  var strolling = !calm.matches, seen = false, hover = false, tick = 0, wait = 0;
+  function setStroll(on) {
+    strolling = on; wait = 0;
+    $('play').classList.toggle('paused', !on);
+    $('play').setAttribute('aria-label', on ? 'Pause the walk' : 'Let him walk');
+    document.querySelector('.words').setAttribute('aria-live', on ? 'off' : 'polite');   // don't read every stop aloud
+  }
+  function stroll(now) {
+    var dt = Math.min(50, now - tick); tick = now;
+    if (!strolling || !seen || hover || trip || hold) return;
+    if (path !== 'all') {          // following one path: step from stop to stop
+      wait += dt;
+      if (wait > STROLL * 1.3) { wait = 0; var i = next(planned(), 1); if (i < 0) setStroll(false); else travel(i); }
+      return;
+    }
+    pos = Math.min(last, pos + dt / STROLL * (1 - 0.82 * Math.cos(pos * Math.PI * 2)));
+    if (pos >= last - 0.004) { pos = last; setStroll(false); }
+  }
+
   function draw(time) { placeShots(); scene.draw(pos, time); }
   var visible = false, running = false;
   function frame(now) {
@@ -216,12 +243,26 @@
     }
     mark(Math.round(Math.max(0, Math.min(last, pos))));
     stage.classList.toggle('fast', !!trip && Math.abs(trip.to - pos) > 0.3);
+    stroll(now);
     draw(now);
     requestAnimationFrame(frame);
   }
   function wake() { if (visible && !running && !calm.matches) { running = true; requestAnimationFrame(frame); } }
   // only draw while the scene is on screen
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }, { rootMargin: '200px' }).observe(stage);
+  // he only sets off once enough of the scene is in view
+  new IntersectionObserver(function (e) { seen = e[0].intersectionRatio >= 0.45; }, { threshold: [0, 0.45, 1] }).observe(stage);
+  // wait while someone is reading the words, and stop when they touch the scene or the chart
+  $('stop').addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  $('stop').addEventListener('pointerleave', function () { hover = false; });
+  stage.addEventListener('click', function (e) { if (!e.target.closest('.stop')) setStroll(false); });
+  $('chart-top').addEventListener('pointerdown', function () { setStroll(false); });
+  $('play').addEventListener('click', function () {
+    if (strolling) { setStroll(false); return; }
+    hover = false;
+    if (planned() >= last) travel(path === 'all' ? 0 : next(-1, 1));   // at the end, start again
+    setStroll(true);
+  });
 
   // Drag or swipe sideways to move through time
   var hold = null, moved = false;
@@ -233,7 +274,7 @@
   window.addEventListener('pointermove', function (e) {
     if (!hold) return;
     var dx = e.clientX - hold.x;
-    if (Math.abs(dx) > 6) { moved = true; trip = null; }
+    if (Math.abs(dx) > 6) { if (!moved) setStroll(false); moved = true; trip = null; }
     if (moved) pos = Math.max(-0.3, Math.min(last + 0.3, hold.pos - dx / (wide ? 340 : 200)));
   });
   function release(e) {
@@ -256,6 +297,6 @@
   function resize() { measure(); draw(performance.now()); }
   window.addEventListener('resize', resize);
   calm.addEventListener('change', function () { resize(); wake(); });
-  resize(); mark(0); tell(0);
+  resize(); mark(0); tell(0); setStroll(strolling);
   if (document.fonts) document.fonts.ready.then(function () { draw(performance.now()); });
 })();

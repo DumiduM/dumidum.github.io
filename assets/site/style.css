@@ -44,11 +44,18 @@ a:hover { color: var(--lamp); text-decoration-color: currentColor; }
 .top a:hover { text-decoration: underline; }
 
 /* ---------- sections ---------- */
-.hero { min-height: 100vh; min-height: 100svh; padding: clamp(6rem, 15vh, 10rem) var(--gutter) 34vh; }
-h1 { font-weight: 600; font-size: clamp(3.4rem, 10.2vw, 9.5rem); line-height: .88; letter-spacing: -.045em; margin-left: -.05em; }
+.hero { min-height: 100vh; min-height: 100svh; padding: clamp(5.4rem, 13.5vh, 10rem) var(--gutter) 34vh; }
+h1 { font-weight: 600; font-size: clamp(3.4rem, min(8.6vw, 14.5vh), 8.2rem); line-height: .88; letter-spacing: -.045em; margin-left: -.05em; }
 .lead { font-size: clamp(1.2rem, 1.75vw, 1.55rem); line-height: 1.42; max-width: 34em; }
-.hero .lead { margin-top: 1.9rem; max-width: 29em; }
-.hint { margin-top: 1.1rem; max-width: 35em; color: #dcdcf0; font-size: 1rem; }
+.role { margin-top: 1.7rem; font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; width: fit-content; max-width: 100%; }
+.hero .lead { margin-top: .8rem; max-width: 31em; font-size: clamp(1.1rem, 1.45vw, 1.3rem); }
+.cta { display: flex; flex-wrap: wrap; gap: .7rem 1rem; margin-top: 1.6rem; width: fit-content; }
+.cta a { padding: .6rem 1.3rem; border: 1px solid rgb(245 241 230 / .45); text-decoration: none; font-weight: 500; }
+.cta a:hover { border-color: var(--lamp); }
+.cta a { white-space: nowrap; }
+.cta .main { background: var(--star); border-color: var(--star); color: var(--night); }
+.cta .main:hover { background: var(--lamp); color: var(--night); }
+.hint { margin-top: 1.5rem; max-width: 35em; color: #dcdcf0; font-size: 1rem; }
 .for-touch { display: none; }
 
 .block { padding: 16vh var(--gutter) 6vh; max-width: 88rem; }
@@ -64,7 +71,10 @@ h3 { font-weight: 600; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.0
 .jobs { margin-top: 5.5rem; max-width: 62rem; }
 .jobs li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .3rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
 .jobs .when { padding-top: .1rem; }
-.jobs p:last-child:not(.where) { max-width: 36em; margin-top: .5rem; }
+.jobs li > div > p:not(.where) { max-width: 36em; margin-top: .5rem; }
+.tech { margin-top: 1.1rem; display: grid; gap: .35rem; }
+.tech div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 1.2rem; }
+.tech dt { color: var(--haze); }
 
 /* ---------- journey ---------- */
 .intro { max-width: 36em; }
@@ -97,7 +107,7 @@ h2 + .journey > .intro:first-child { margin-top: -1.2rem; }
 .star:hover::before { transform: scale(1.5); }
 .star[aria-pressed="true"]::before { background: var(--lamp); transform: scale(1.35); box-shadow: 0 0 0 5px rgb(255 199 119 / .22), 0 0 22px 4px rgb(255 199 119 / .5); }
 /* A walk through time. journey-scene.js draws the world, journey.js places the photos between its two layers. */
-.stage { position: relative; left: calc(var(--gutter) * -1); width: 100vw; height: clamp(34rem, calc(100vh - 18.5rem), 50rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; overflow-x: clip; left: calc(var(--gutter) * -1); width: 100vw; height: clamp(34rem, calc(100vh - 18.5rem), 50rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .stage:active { cursor: grabbing; }
 /* keyboard focus: a gold year instead of a box around the whole scene */
 .stage:focus-visible { outline: none; }
@@ -134,6 +144,8 @@ button { font: inherit; color: inherit; }
 .step button:not(:disabled):hover, .clear:hover { border-color: var(--lamp); color: var(--lamp); }
 
 /* ---------- research ---------- */
+.project { max-width: 52rem; padding: 1.8rem 0; border-top: 1px solid var(--rule); }
+.project h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
 .paper { max-width: 48rem; }
 .paper + .paper { margin-top: 3rem; }
 .paper h3 { font: italic 400 clamp(1.7rem, 3vw, 2.6rem)/1.15 "Newsreader", Georgia, serif; margin-bottom: 1rem; }
@@ -167,6 +179,8 @@ button { font: inherit; color: inherit; }
   #lat-mark { background: none; right: 0; bottom: 14px; }
   .stack, .study { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .jobs { margin-top: 3.5rem; }
+  .tech { gap: .8rem; }
+  .tech div { grid-template-columns: minmax(0, 1fr); }
   .jobs li { grid-template-columns: minmax(0, 1fr); }
   .stage { height: 48rem; }
   .stop { left: var(--gutter); right: var(--gutter); width: auto; top: 28.5rem; }
@@ -174,8 +188,19 @@ button { font: inherit; color: inherit; }
   #ev-text { min-height: 7.9em; }
   .clear { right: auto; left: var(--gutter); }
   .hero { padding-bottom: 38vh; }
+  .cta { gap: .6rem; }
+  .cta a { padding: .55rem .95rem; }
   .end { padding-bottom: 33vh; }
   .badges { gap: 2rem 1.2rem; }
   .badges a, .badges div { width: calc(50vw - var(--gutter) - .7rem); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* short laptop screens: keep the intro above the hills */
+@media (min-width: 961px) and (max-height: 780px) {
+  .role { margin-top: 1.1rem; }
+  .hero .lead { margin-top: .5rem; font-size: 1.1rem; }
+  .cta { margin-top: 1rem; }
+  .cta a { padding: .45rem 1.1rem; }
+  .hero .hint { display: none; }
+}

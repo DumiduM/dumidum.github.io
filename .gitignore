@@ -1,5 +1,6 @@
 .DS_Store
 *.pdf
+!assets/site/Dumindu-De-Silva-CV.pdf
 certificates/
 cv/
 .env

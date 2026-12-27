@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dumindu De Silva, software developer in Helsinki, Finland</title>
-<meta name="description" content="Dumindu De Silva is a software developer working with .NET, Svelte and Azure. From Sri Lanka, based in Helsinki, Finland.">
+<title>Dumindu De Silva, full-stack software developer in the Helsinki area</title>
+<meta name="description" content="Dumindu De Silva is a full-stack software developer working with .NET, Svelte and Azure, based in the Helsinki area, Finland. See work, projects and CV.">
 <meta name="keywords" content="Dumindu De Silva, Software Engineer, Bio, Dumindu, dumidu, dumidu de silva, dumidu madura, dumindu madura">
 <meta name="google-site-verification" content="1rzY1-4DyJZzg8VJsFmVqxo7k9n1I29Bmo3loyy5DUA">
 <meta name="theme-color" content="#161a3f">
@@ -13,13 +13,18 @@
 <meta name="darkreader-lock">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dumidum.github.io/">
-<meta property="og:title" content="Dumindu De Silva, software developer">
-<meta property="og:description" content="Scroll from the night sky over Sri Lanka to the night sky over Finland.">
+<meta property="og:title" content="Dumindu De Silva, full-stack software developer">
+<meta property="og:image" content="https://dumidum.github.io/assets/site/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Northern lights over a Finnish lake, with the name Dumindu De Silva">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content=".NET, Svelte and Azure. Scroll from the night sky over Sri Lanka to the northern lights in Finland.">
 <link rel="canonical" href="https://dumidum.github.io/">
 <link rel="icon" href="assets/site/favicon.ico">
 <link rel="preload" href="assets/site/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<!-- After changing any .js or .css file, raise every v=3 on this page (v=4, v=5 ...) so browsers fetch the new files -->
-<link rel="stylesheet" href="assets/site/style.css?v=3">
+<!-- After changing any .js or .css file, raise every v=4 on this page (v=5, v=6 ...) so browsers fetch the new files -->
+<link rel="stylesheet" href="assets/site/style.css?v=4">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GXKCRCG6MT"></script>
 <script>
@@ -52,8 +57,8 @@
 
 <header class="top">
   <nav aria-label="Main">
-    <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
     <a href="#journey">Journey</a>
     <a href="#research">Research</a>
     <a href="#contact">Contact</a>
@@ -63,10 +68,16 @@
 <main>
   <section class="hero" id="top">
     <h1>Dumindu <br>De Silva</h1>
-    <p class="lead">I’m a software developer. I started out in Sri Lanka, 7° north of the equator. Today I build with .NET, Svelte and Azure in Helsinki, Finland, at 60°.</p>
+    <p class="role">Full-stack software developer: .NET, Svelte and Azure</p>
+    <p class="lead">I build cloud applications from the database to the interface, and lately the AI features inside them. Professionally since 2019, first in Sri Lanka and now in the Helsinki area, Finland.</p>
+    <p class="cta">
+      <a class="main" href="assets/site/Dumindu-De-Silva-CV.pdf" target="_blank" rel="noopener">See my CV</a>
+      <a href="https://www.linkedin.com/in/dumindudesilva/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="#contact">Contact</a>
+    </p>
     <p class="hint">
-      <span class="for-mouse">These are the real stars over Sri Lanka at this minute. Move the mouse to find constellations, click stars to draw your own, and scroll to travel north.</span>
-      <span class="for-touch">These are the real stars over Sri Lanka at this minute. Tap the sky to find constellations, and scroll to travel north.</span>
+      <span class="for-mouse">The stars are real: this is the sky over Sri Lanka right now. Move the mouse to find constellations, and scroll to travel to Finland.</span>
+      <span class="for-touch">The stars are real: this is the sky over Sri Lanka right now. Scroll to travel to Finland.</span>
     </p>
   </section>
 
@@ -81,9 +92,10 @@
     <h2>Work</h2>
     <dl class="stack">
       <div><dt>Backend</dt><dd>.NET, C#, EF Core, SQL</dd></div>
-      <div><dt>Frontend</dt><dd>Svelte, React, JavaScript</dd></div>
+      <div><dt>Frontend</dt><dd>Svelte, React, TypeScript</dd></div>
       <div><dt>Cloud</dt><dd>Azure App Service, Functions, Kubernetes, DevOps pipelines</dd></div>
       <div><dt>Focus now</dt><dd>AI development on Azure</dd></div>
+      <div><dt>Languages</dt><dd>English, basic Finnish</dd></div>
     </dl>
 
     <ol class="jobs">
@@ -91,33 +103,65 @@
       <li>
         <p class="when">2023 to now</p>
         <div><h3>Software developer, Fatman Oy</h3>
-        <p class="where">Espoo, Finland</p></div>
+        <p class="where">Espoo, Finland</p>
+        <p>Full-stack development of a multi-tenant cloud platform for industrial maintenance, where companies manage equipment, work orders and field service. I work on the frontend, the backend and the automated tests.</p>
+        <dl class="tech">
+          <div><dt>Frontend</dt><dd>Svelte, SvelteKit, TypeScript, Tailwind CSS</dd></div>
+          <div><dt>Backend</dt><dd>C#, .NET, ASP.NET Core, Entity Framework Core, SQL Server</dd></div>
+          <div><dt>Architecture</dt><dd>CQRS, event sourcing, domain-driven design</dd></div>
+          <div><dt>Cloud and AI</dt><dd>Azure, Azure Functions, Azure OpenAI, Azure AI Search, Docker</dd></div>
+          <div><dt>Quality</dt><dd>Playwright, Vitest, NUnit, behaviour-driven tests, Azure Pipelines</dd></div>
+        </dl></div>
       </li>
       <li>
         <p class="when">2023</p>
         <div><h3>Software developer, BCB Medical</h3>
         <p class="where">Turku, Finland</p>
-        <p>Built and maintained disease-specific medical registers, on both the backend and the frontend.</p></div>
+        <p>Built and maintained disease-specific medical registers, on both the backend and the frontend.</p>
+        <dl class="tech"><div><dt>Tech</dt><dd>Groovy, MongoDB, MySQL, Azure DevOps</dd></div></dl></div>
       </li>
       <li>
         <p class="when">2022 to 2023</p>
         <div><h3>Senior software engineer, Creative Software</h3>
         <p class="where">Colombo, Sri Lanka</p>
-        <p>Web applications for Norwegian and local clients, and Azure consulting that helped independent software vendors move their products to the cloud.</p></div>
+        <p>Web applications for Norwegian and local clients, and Azure consulting that helped independent software vendors move their products to the cloud.</p>
+        <dl class="tech"><div><dt>Tech</dt><dd>.NET, EF Core, React, Azure Kubernetes, Microsoft Teams apps, Azure DevOps</dd></div></dl></div>
       </li>
       <li>
         <p class="when">2019 to 2022</p>
         <div><h3>Software engineer, Creative Software</h3>
         <p class="where">Colombo, Sri Lanka</p>
-        <p>Web applications for local and overseas clients, including a monitoring application for Azure data warehouses.</p></div>
+        <p>Web applications for local and overseas clients, including a monitoring application for Azure data warehouses.</p>
+        <dl class="tech"><div><dt>Tech</dt><dd>React, .NET, EF Core, Azure SQL, App Service, Functions</dd></div></dl></div>
       </li>
       <li>
         <p class="when">2018 to 2019</p>
         <div><h3>Trainee software engineer, Creative Software</h3>
         <p class="where">Colombo, Sri Lanka</p>
-        <p>A cross-platform mobile app for a Norwegian client, built with Xamarin.Forms.</p></div>
+        <p>A cross-platform mobile app for a Norwegian client, built with Xamarin.Forms.</p>
+        <dl class="tech"><div><dt>Tech</dt><dd>.NET, Xamarin.Forms, Azure DevOps</dd></div></dl></div>
       </li>
     </ol>
+  </section>
+
+  <section class="block" id="projects">
+    <h2>Projects</h2>
+    <article class="project">
+      <h3><a href="https://www.utupub.fi/items/75e65b4e-e073-4167-896d-49f066f60b12" target="_blank" rel="noopener">A chatbot that helps fix machines</a></h3>
+      <dl class="tech">
+        <div><dt>Problem</dt><dd>When industrial machinery breaks down, the right answer has to be found quickly, and each customer’s knowledge has to stay separate.</dd></div>
+        <div><dt>What I did</dt><dd>Integrated a chatbot into a multi-tenant platform. It looks up relevant knowledge first, so its answers are grounded in it. This was my master’s thesis, published in 2026.</dd></div>
+        <div><dt>Tech</dt><dd>Azure OpenAI, Azure AI Search, retrieval-augmented generation (RAG)</dd></div>
+      </dl>
+    </article>
+    <article class="project">
+      <h3><a href="https://github.com/DumiduM/dumidum.github.io" target="_blank" rel="noopener">This website</a></h3>
+      <dl class="tech">
+        <div><dt>Idea</dt><dd>Show a career as a journey between two skies, instead of a list.</dd></div>
+        <div><dt>How</dt><dd>I directed the concept, story and design, and built it together with an AI assistant. The sky uses the real positions of about 2,000 stars.</dd></div>
+        <div><dt>Tech</dt><dd>JavaScript and Canvas, with no framework or build step</dd></div>
+      </dl>
+    </article>
   </section>
 
   <section class="block" id="journey">
@@ -180,23 +224,22 @@
     <p class="lead">While you scrolled, the North Star climbed from just above the horizon to high overhead. That’s the same sky I moved under.</p>
     <p class="mail"><a href="mailto:dumidumadura@gmail.com?subject=Hello%20there">dumidumadura@gmail.com</a></p>
     <ul class="links">
+      <li><a href="assets/site/Dumindu-De-Silva-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
       <li><a href="https://www.linkedin.com/in/dumindudesilva/" target="_blank" rel="me noopener">LinkedIn</a></li>
       <li><a href="https://github.com/dumidum" target="_blank" rel="me noopener">GitHub</a></li>
       <li><a href="https://medium.com/@dumindudesilva" target="_blank" rel="me noopener">Medium</a></li>
       <li><a href="https://stackoverflow.com/users/8273382/dumindu-de-silva?tab=summary" target="_blank" rel="me noopener">Stack Overflow</a></li>
       <li><a href="https://www.hackerrank.com/dumidumadura" target="_blank" rel="me noopener">HackerRank</a></li>
-      <li><a href="https://www.instagram.com/la.traina" target="_blank" rel="me noopener">Instagram</a></li>
-      <li><a href="https://facebook.com/dumidumadura" target="_blank" rel="me noopener">Facebook</a></li>
     </ul>
   </section>
 </main>
 
 <button type="button" class="clear" id="clear" hidden>Clear my constellation</button>
 
-<script src="assets/site/sky-data.js?v=3"></script>
-<script src="assets/site/journey-data.js?v=3"></script>
-<script src="assets/site/sky.js?v=3"></script>
-<script src="assets/site/journey-scene.js?v=3"></script>
-<script src="assets/site/journey.js?v=3"></script>
+<script src="assets/site/sky-data.js?v=4"></script>
+<script src="assets/site/journey-data.js?v=4"></script>
+<script src="assets/site/sky.js?v=4"></script>
+<script src="assets/site/journey-scene.js?v=4"></script>
+<script src="assets/site/journey.js?v=4"></script>
 </body>
 </html>

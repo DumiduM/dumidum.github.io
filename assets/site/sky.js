@@ -260,7 +260,7 @@
     if (north) drawAurora(north, time);
 
     var lit = mouse.on && !overText(mouse.x, mouse.y) ? nearestFigure() : -1;
-    if (lit < 0 && ends > 0.3 && W > 960) lit = home;
+    if (lit < 0 && ends > 0.3 && W > 960 && clearOfText(figures[home])) lit = home;
     figures.forEach(function (f, i) {
       var goal = i === lit ? (ends > 0.3 ? 1 : 0.35) : 0, now = litAmount[i] || 0;
       now = calm.matches ? goal : now + (goal - now) * 0.12;
@@ -283,7 +283,7 @@
       if (s.name === 'Polaris') {
         ctx.globalAlpha = strength;
         ctx.beginPath(); ctx.arc(s.x, s.y, 3.2, 0, 6.284); ctx.fill();
-        if (ends > 0.3) {
+        if (ends > 0.3 && !overText(s.x + 12, s.y - 12) && !overText(s.x + 150, s.y - 12)) {
           ctx.globalAlpha = Math.min(1, ends);
           ctx.font = 'italic 17px Newsreader, Georgia, serif'; ctx.textAlign = 'left';
           ctx.fillText('Polaris, the North Star', s.x + 12, s.y - 9);
